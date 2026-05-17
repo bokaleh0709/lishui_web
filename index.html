@@ -1,0 +1,1037 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>云栖丽水 | 浙江丽水旅游民宿</title>
+  <meta name="description" content="浙江丽水旅游民宿单页介绍，涵盖山居客房、行程体验、周边景点与预订信息。" />
+  <style>
+    :root {
+      --ink: #18211d;
+      --muted: #66726a;
+      --paper: #fbfaf5;
+      --soft: #eef3ea;
+      --leaf: #2f6f54;
+      --leaf-dark: #1f4f3a;
+      --clay: #b76543;
+      --gold: #d8a44d;
+      --sky: #dcecf0;
+      --white: #ffffff;
+      --line: rgba(24, 33, 29, 0.12);
+      --shadow: 0 22px 60px rgba(31, 79, 58, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.6;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .nav {
+      position: fixed;
+      z-index: 20;
+      top: 0;
+      left: 0;
+      right: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 18px clamp(18px, 4vw, 64px);
+      color: var(--white);
+      background: linear-gradient(to bottom, rgba(0, 0, 0, 0.48), rgba(0, 0, 0, 0));
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: 0;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      backdrop-filter: blur(10px);
+    }
+
+    .brand-mark::before {
+      content: "";
+      width: 16px;
+      height: 16px;
+      border-radius: 80% 12% 80% 12%;
+      transform: rotate(45deg);
+      background: var(--gold);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 2.6vw, 34px);
+      font-size: 15px;
+    }
+
+    .nav-cta,
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: 999px;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.52);
+      background: rgba(255, 255, 255, 0.16);
+      color: var(--white);
+      backdrop-filter: blur(10px);
+      transition: transform 180ms ease, background 180ms ease, color 180ms ease;
+    }
+
+    .nav-cta:hover,
+    .button:hover {
+      transform: translateY(-2px);
+      background: var(--white);
+      color: var(--leaf-dark);
+    }
+
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      display: grid;
+      align-items: end;
+      padding: 140px clamp(20px, 6vw, 88px) 56px;
+      color: var(--white);
+      overflow: hidden;
+      background: #1f3329;
+    }
+
+    .season-carousel {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: #1f3329;
+    }
+
+    .season-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      background-position: center;
+      background-size: cover;
+      animation: seasonFade 24s infinite;
+    }
+
+    .season-slide::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(8, 23, 18, 0.14) 0%, rgba(8, 23, 18, 0.32) 44%, rgba(8, 23, 18, 0.84) 100%);
+    }
+
+    .season-slide:nth-child(1) {
+      background-image: url("assets/yunhe-terraces-spring.png");
+      animation-delay: 0s;
+    }
+
+    .season-slide:nth-child(2) {
+      background-image: url("assets/yunhe-terraces-summer.png");
+      animation-delay: 6s;
+    }
+
+    .season-slide:nth-child(3) {
+      background-image: url("assets/yunhe-terraces-autumn.png");
+      animation-delay: 12s;
+    }
+
+    .season-slide:nth-child(4) {
+      background-image: url("assets/yunhe-terraces-winter.png");
+      animation-delay: 18s;
+    }
+
+    .hero > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .season-dots {
+      position: absolute;
+      z-index: 2;
+      left: clamp(20px, 6vw, 88px);
+      bottom: 22px;
+      display: flex;
+      gap: 9px;
+      padding: 0;
+      margin: 0;
+      list-style: none;
+    }
+
+    .season-dots li {
+      width: 32px;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.36);
+      animation: dotFade 24s infinite;
+    }
+
+    .season-dots li:nth-child(2) {
+      animation-delay: 6s;
+    }
+
+    .season-dots li:nth-child(3) {
+      animation-delay: 12s;
+    }
+
+    .season-dots li:nth-child(4) {
+      animation-delay: 18s;
+    }
+
+    @keyframes seasonFade {
+      0%,
+      21% {
+        opacity: 1;
+      }
+
+      27%,
+      94% {
+        opacity: 0;
+      }
+
+      100% {
+        opacity: 1;
+      }
+    }
+
+    @keyframes dotFade {
+      0%,
+      21% {
+        background: rgba(248, 217, 140, 0.95);
+      }
+
+      27%,
+      94% {
+        background: rgba(255, 255, 255, 0.36);
+      }
+
+      100% {
+        background: rgba(248, 217, 140, 0.95);
+      }
+    }
+
+    .hero-inner {
+      width: min(1160px, 100%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(260px, 380px);
+      gap: clamp(28px, 6vw, 90px);
+      align-items: end;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 18px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #f8d98c;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 34px;
+      height: 1px;
+      background: currentColor;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 820px;
+      margin-bottom: 22px;
+      font-size: clamp(44px, 8vw, 92px);
+      line-height: 1.02;
+      letter-spacing: 0;
+    }
+
+    .hero-copy {
+      max-width: 720px;
+      margin-bottom: 30px;
+      font-size: clamp(17px, 2.1vw, 22px);
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .button.primary {
+      border-color: transparent;
+      background: var(--gold);
+      color: #302312;
+    }
+
+    .button.primary:hover {
+      color: #302312;
+      background: #f1c86e;
+    }
+
+    .hero-panel {
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 8px;
+      padding: 22px;
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(18px);
+    }
+
+    .hero-panel strong {
+      display: block;
+      margin-bottom: 12px;
+      font-size: 20px;
+    }
+
+    .quick-list {
+      display: grid;
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 15px;
+    }
+
+    .quick-list li {
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      gap: 10px;
+      align-items: start;
+    }
+
+    .quick-list li span:first-child {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(216, 164, 77, 0.95);
+      color: #2d2110;
+      font-size: 12px;
+      font-weight: 900;
+      line-height: 1;
+      flex: 0 0 auto;
+    }
+
+    .quick-list li span:last-child {
+      width: auto;
+      height: auto;
+      display: block;
+      min-width: 0;
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    main {
+      overflow: hidden;
+    }
+
+    section {
+      padding: clamp(64px, 8vw, 110px) clamp(20px, 5vw, 72px);
+    }
+
+    .section-inner {
+      width: min(1160px, 100%);
+      margin: 0 auto;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 28px;
+      align-items: end;
+      margin-bottom: 34px;
+    }
+
+    .section-kicker {
+      color: var(--clay);
+      font-weight: 800;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      max-width: 760px;
+      margin-bottom: 0;
+      font-size: clamp(32px, 4.8vw, 56px);
+      line-height: 1.12;
+      letter-spacing: 0;
+    }
+
+    .section-note {
+      max-width: 380px;
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .intro {
+      background: var(--paper);
+    }
+
+    .intro-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: clamp(28px, 6vw, 76px);
+      align-items: center;
+    }
+
+    .photo-stack {
+      position: relative;
+      min-height: 520px;
+    }
+
+    .photo-stack img {
+      position: absolute;
+      object-fit: cover;
+      box-shadow: var(--shadow);
+    }
+
+    .photo-large {
+      inset: 0 auto auto 0;
+      width: 78%;
+      height: 430px;
+      border-radius: 8px;
+    }
+
+    .photo-small {
+      right: 0;
+      bottom: 0;
+      width: 54%;
+      height: 260px;
+      border-radius: 8px;
+      border: 10px solid var(--paper);
+    }
+
+    .intro-text p {
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 30px;
+    }
+
+    .stat {
+      padding: 18px;
+      border-left: 3px solid var(--gold);
+      background: var(--soft);
+    }
+
+    .stat b {
+      display: block;
+      font-size: 28px;
+      line-height: 1;
+      color: var(--leaf-dark);
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .rooms {
+      background: #eff5f0;
+    }
+
+    .room-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .room-card {
+      overflow: hidden;
+      border-radius: 8px;
+      background: var(--white);
+      box-shadow: 0 14px 34px rgba(31, 79, 58, 0.1);
+    }
+
+    .room-card img {
+      width: 100%;
+      height: 238px;
+      object-fit: cover;
+    }
+
+    .room-body {
+      padding: 22px;
+    }
+
+    .room-body h3 {
+      margin-bottom: 8px;
+      font-size: 22px;
+    }
+
+    .room-body p {
+      color: var(--muted);
+      min-height: 76px;
+    }
+
+    .room-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .tag {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: #f4efe6;
+      color: #7a5233;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .route {
+      background: var(--paper);
+    }
+
+    .route-layout {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: clamp(28px, 5vw, 68px);
+    }
+
+    .route-aside {
+      position: sticky;
+      top: 88px;
+      align-self: start;
+      padding: 28px;
+      border-radius: 8px;
+      background: var(--leaf-dark);
+      color: var(--white);
+    }
+
+    .route-aside h2 {
+      font-size: clamp(30px, 4vw, 44px);
+    }
+
+    .route-aside p {
+      color: rgba(255, 255, 255, 0.74);
+    }
+
+    .timeline {
+      display: grid;
+      gap: 20px;
+    }
+
+    .day {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 20px;
+      padding: 24px 0 24px 24px;
+      border-top: 1px solid var(--line);
+    }
+
+    .day-num {
+      color: var(--clay);
+      font-weight: 900;
+      font-size: 15px;
+    }
+
+    .day h3 {
+      margin-bottom: 8px;
+      font-size: 24px;
+    }
+
+    .day p {
+      margin-bottom: 0;
+      color: var(--muted);
+    }
+
+    .experiences {
+      color: var(--white);
+      background:
+        linear-gradient(90deg, rgba(24, 33, 29, 0.86), rgba(24, 33, 29, 0.42)),
+        url("assets/yunhe-terraces-summer.png") center/cover fixed;
+    }
+
+    .experience-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 34px;
+    }
+
+    .experience {
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      justify-content: end;
+      padding: 20px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(10px);
+    }
+
+    .experience h3 {
+      margin-bottom: 8px;
+      font-size: 20px;
+    }
+
+    .experience p {
+      margin-bottom: 0;
+      color: rgba(255, 255, 255, 0.76);
+      font-size: 14px;
+    }
+
+    .booking {
+      background: var(--paper);
+    }
+
+    .booking-box {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: clamp(28px, 5vw, 72px);
+      align-items: center;
+      padding: clamp(28px, 5vw, 56px);
+      border-radius: 8px;
+      background: var(--white);
+      box-shadow: var(--shadow);
+    }
+
+    .booking-box p {
+      color: var(--muted);
+      font-size: 17px;
+    }
+
+    .booking-form {
+      display: grid;
+      gap: 14px;
+    }
+
+    label {
+      display: grid;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      min-height: 46px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 10px 12px;
+      color: var(--ink);
+      background: #fdfcf8;
+      font: inherit;
+    }
+
+    textarea {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    .submit {
+      min-height: 48px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--leaf);
+      color: var(--white);
+      font: inherit;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 180ms ease, background 180ms ease;
+    }
+
+    .submit:hover {
+      transform: translateY(-2px);
+      background: var(--leaf-dark);
+    }
+
+    .footer {
+      padding: 34px clamp(20px, 5vw, 72px);
+      color: rgba(255, 255, 255, 0.74);
+      background: #17251e;
+    }
+
+    .footer-inner {
+      width: min(1160px, 100%);
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 980px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero-inner,
+      .intro-grid,
+      .route-layout,
+      .booking-box {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-panel {
+        max-width: 520px;
+      }
+
+      .photo-stack {
+        min-height: 440px;
+      }
+
+      .photo-large {
+        height: 360px;
+      }
+
+      .room-grid,
+      .experience-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .route-aside {
+        position: static;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav {
+        padding: 14px 18px;
+      }
+
+      .brand {
+        font-size: 15px;
+      }
+
+      .nav-cta {
+        min-height: 38px;
+        padding: 0 14px;
+        font-size: 13px;
+      }
+
+      .hero {
+        min-height: 94vh;
+        padding: 112px 18px 34px;
+      }
+
+      .hero-actions {
+        align-items: stretch;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      section {
+        padding: 58px 18px;
+      }
+
+      .section-head {
+        display: block;
+      }
+
+      .section-note {
+        margin-top: 14px;
+      }
+
+      .photo-stack {
+        min-height: auto;
+        display: grid;
+        gap: 14px;
+      }
+
+      .photo-stack img {
+        position: static;
+        width: 100%;
+        height: 280px;
+        border: 0;
+      }
+
+      .stats,
+      .room-grid,
+      .experience-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .day {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding-left: 0;
+      }
+
+      .booking-box {
+        padding: 22px;
+      }
+
+      .footer-inner {
+        display: grid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav" aria-label="主导航">
+    <a class="brand" href="#top" aria-label="云栖丽水首页">
+      <span class="brand-mark" aria-hidden="true"></span>
+      云栖丽水民宿
+    </a>
+    <nav class="nav-links" aria-label="页面导航">
+      <a href="#about">山居</a>
+      <a href="#rooms">客房</a>
+      <a href="#route">行程</a>
+      <a href="#booking">预订</a>
+    </nav>
+    <a class="nav-cta" href="#booking">咨询入住</a>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="云栖丽水民宿">
+      <div class="season-carousel" aria-hidden="true">
+        <div class="season-slide"></div>
+        <div class="season-slide"></div>
+        <div class="season-slide"></div>
+        <div class="season-slide"></div>
+      </div>
+      <div class="hero-inner">
+        <div>
+          <p class="eyebrow">浙江丽水 · 山水慢住</p>
+          <h1>住进瓯江云雾，醒来就是丽水。</h1>
+          <p class="hero-copy">隐于古堰画乡与梯田山谷之间的度假民宿，把竹林、溪声、茶饭和轻徒步装进两三天的闲暇里。</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#rooms">查看房型</a>
+            <a class="button" href="#route">浏览玩法</a>
+          </div>
+        </div>
+        <aside class="hero-panel" aria-label="民宿亮点">
+          <strong>今日推荐</strong>
+          <ul class="quick-list">
+            <li><span>1</span><span>距离古堰画乡约 20 分钟车程，适合周末微度假。</span></li>
+            <li><span>2</span><span>山景露台、围炉茶席、在地早饭，入住即含管家行程建议。</span></li>
+            <li><span>3</span><span>可定制云和梯田、松阳古村、仙都缙云一日路线。</span></li>
+          </ul>
+        </aside>
+      </div>
+      <ol class="season-dots" aria-hidden="true">
+        <li></li>
+        <li></li>
+        <li></li>
+        <li></li>
+      </ol>
+    </section>
+
+    <section class="intro" id="about">
+      <div class="section-inner intro-grid">
+        <div class="photo-stack" aria-hidden="true">
+          <img class="photo-large" src="assets/yunhe-terraces-autumn.png" alt="" />
+          <img class="photo-small" src="assets/yunhe-terraces-winter.png" alt="" />
+        </div>
+        <div class="intro-text">
+          <p class="section-kicker">ABOUT THE STAY</p>
+          <h2>把丽水的清晨、山风和一桌家常菜，留给真正想慢下来的人。</h2>
+          <p>云栖丽水民宿以轻度假为尺度设计：白天去瓯江边看画乡帆影，傍晚回到院子里喝茶，夜里听溪水和虫鸣。空间不追求夸张，保留木、石、竹与开阔窗景，让旅途有一种安静落地的感觉。</p>
+          <p>适合情侣周末、亲友小聚、摄影采风和亲子自然体验。管家可协助安排包车、农家餐、茶席、徒步向导与周边景区建议。</p>
+          <div class="stats" aria-label="民宿数据">
+            <div class="stat"><b>12</b><span>间山景客房</span></div>
+            <div class="stat"><b>4</b><span>条精选路线</span></div>
+            <div class="stat"><b>2晚</b><span>推荐慢住时长</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="rooms" id="rooms">
+      <div class="section-inner">
+        <div class="section-head">
+          <div>
+            <p class="section-kicker">ROOMS</p>
+            <h2>选一扇窗，装下丽水不同的山色。</h2>
+          </div>
+          <p class="section-note">每间客房均配备独立卫浴、干湿分离、舒适床品、空调地暖与山景休憩区。</p>
+        </div>
+        <div class="room-grid">
+          <article class="room-card">
+            <img src="assets/room-cloud-king.png" alt="云隐大床房的新中式山景客房，落地窗外可见山谷薄雾" />
+            <div class="room-body">
+              <h3>云隐大床房</h3>
+              <p>面向山谷的落地窗，适合两人入住。清晨有薄雾，夜里能看见村落灯火。</p>
+              <div class="room-meta">
+                <span class="tag">2人</span>
+                <span class="tag">山景窗</span>
+                <span class="tag">含早餐</span>
+              </div>
+            </div>
+          </article>
+          <article class="room-card">
+            <img src="assets/room-bamboo-family.png" alt="竹语亲子套房的新中式家庭空间，竹木元素与儿童榻榻米阅读角" />
+            <div class="room-body">
+              <h3>竹语亲子套房</h3>
+              <p>一室一厅布局，配有儿童榻榻米和阅读角，留给家庭更松弛的相处空间。</p>
+              <div class="room-meta">
+                <span class="tag">3-4人</span>
+                <span class="tag">亲子友好</span>
+                <span class="tag">独立客厅</span>
+              </div>
+            </div>
+          </article>
+          <article class="room-card">
+            <img src="assets/room-riverside-terrace.png" alt="溪畔露台房的新中式客房，私享露台茶席面向山间晚霞" />
+            <div class="room-body">
+              <h3>溪畔露台房</h3>
+              <p>自带户外露台，可预约围炉茶席。适合发呆、写作、拍照和看一场山间日落。</p>
+              <div class="room-meta">
+                <span class="tag">2人</span>
+                <span class="tag">私享露台</span>
+                <span class="tag">茶席预约</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="route" id="route">
+      <div class="section-inner route-layout">
+        <aside class="route-aside">
+          <p class="section-kicker">LOCAL ROUTE</p>
+          <h2>三天两晚，不赶路也看得见精华。</h2>
+          <p>以民宿为落脚点，串联丽水山水、人文村落和在地餐食。节奏舒展，适合自驾或包车。</p>
+        </aside>
+        <div class="timeline">
+          <article class="day">
+            <div class="day-num">DAY 01</div>
+            <div>
+              <h3>古堰画乡 · 瓯江夜色</h3>
+              <p>下午抵达后前往古堰画乡，沿江散步、看帆影与老街。晚餐回民宿享用本地土鸡、溪鱼和时令山蔬。</p>
+            </div>
+          </article>
+          <article class="day">
+            <div class="day-num">DAY 02</div>
+            <div>
+              <h3>云和梯田 · 山谷茶席</h3>
+              <p>清晨出发看梯田云海，中午品尝农家饭。下午回到民宿，预约一场竹林茶席或溪边轻徒步。</p>
+            </div>
+          </article>
+          <article class="day">
+            <div class="day-num">DAY 03</div>
+            <div>
+              <h3>松阳古村 · 返程伴手礼</h3>
+              <p>睡到自然醒，早餐后前往松阳古村或缙云仙都。返程前可带走本地茶叶、笋干、黄粿与手作点心。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="experiences" aria-label="民宿体验">
+      <div class="section-inner">
+        <p class="section-kicker">EXPERIENCE</p>
+        <h2>住在这里，不只是睡一晚。</h2>
+        <div class="experience-grid">
+          <article class="experience">
+            <h3>围炉煮茶</h3>
+            <p>山泉水、炭火、烤年糕，适合傍晚慢慢坐。</p>
+          </article>
+          <article class="experience">
+            <h3>溪边徒步</h3>
+            <p>轻量路线，沿竹林和溪谷行走，亲子也友好。</p>
+          </article>
+          <article class="experience">
+            <h3>在地餐桌</h3>
+            <p>用丽水时令食材做一桌舒服的家常风味。</p>
+          </article>
+          <article class="experience">
+            <h3>摄影采风</h3>
+            <p>梯田、古村、瓯江晨雾，适合日出日落拍摄。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="booking" id="booking">
+      <div class="section-inner booking-box">
+        <div>
+          <p class="section-kicker">BOOKING</p>
+          <h2>告诉我们你的出行时间，剩下的山路和晚风交给丽水。</h2>
+          <p>提交信息后，管家将在 24 小时内联系你确认房态、价格和行程建议。节假日与梯田云海季建议提前 2-3 周咨询。</p>
+        </div>
+        <form class="booking-form">
+          <label>
+            姓名
+            <input type="text" name="name" placeholder="例如：陈小姐" />
+          </label>
+          <label>
+            入住日期
+            <input type="date" name="date" />
+          </label>
+          <label>
+            房型偏好
+            <select name="room">
+              <option>云隐大床房</option>
+              <option>竹语亲子套房</option>
+              <option>溪畔露台房</option>
+              <option>需要管家推荐</option>
+            </select>
+          </label>
+          <label>
+            备注
+            <textarea name="message" placeholder="人数、天数、是否需要包车或行程建议"></textarea>
+          </label>
+          <button class="submit" type="button">发送咨询</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>云栖丽水民宿 · 浙江丽水山水度假</span>
+      <span>咨询电话：0578-888-2026 · 地址：浙江省丽水市莲都区山谷民宿示范片区</span>
+    </div>
+  </footer>
+</body>
+</html>
